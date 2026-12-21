@@ -27,7 +27,7 @@
   ],
   "accessWidener": "template.ct",
   "depends": {
-    "fabricloader": ">=${loader}",
+    "fabricloader": "*",
     "minecraft": "${minecraft}",
     "yet_another_config_lib_v3": "*"
   },
