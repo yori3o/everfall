@@ -4,6 +4,8 @@
   "refmap": "everfall.refmap.json",
   "compatibilityLevel": "${java}",
   "client": [
+    "TelemetryLifecycleMixin",
+    "TelemetryOptionsMixin",
     "SoundManagerAccessor",
     "SoundEngineAccessor",
     "ChannelAccessor",
