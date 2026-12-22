@@ -1,5 +1,6 @@
 package com.yori3o.everfall.mc;
 
+import com.yori3o.everfall.telemetry.TelemetryOptions;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -116,7 +117,7 @@ public final class ConfigScreenFactory {
 
         builder.option(profile);
         DebugParticleCount.addLegacyOption(builder);
-        categories.set(0, builder.build());
+        categories.set(0, TelemetryOptions.append(builder.build()));
         return categories;
     }
 
