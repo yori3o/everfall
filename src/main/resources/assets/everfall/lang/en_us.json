@@ -49,15 +49,7 @@
 
   "modmenu.descriptionTranslation.everfall": "Adds interactive background particles to menus.",
   "fml.menu.mods.info.description.everfall": "Adds interactive background particles to menus.",
-  "everfall.telemetry.title": "yori3o analytics",
-  "everfall.telemetry.client": "Client",
-  "everfall.telemetry.toggle": "Send usage statistics",
-  "everfall.telemetry.delete": "Delete my data",
-  "everfall.telemetry.action": "Delete…",
-  "everfall.telemetry.waiting": "Deletion pending",
-  "everfall.telemetry.info": "On by default for all yori3o mods in this profile. Reports to yori3o.com include random installation and session IDs, start time, Minecraft, loader and yori3o mod versions, game language, session length and time in worlds. Sessions expire after 30 days and activity days after 61 days. Turn this off and save to clear queued reports.",
-  "everfall.telemetry.confirm_info": "Stop analytics and delete session data and activity for this installation from yori3o.com? Overall anonymous totals stay. A temporary ID hash blocks delayed requests for 8 days. If offline, deletion will retry on the next launch.",
-  "everfall.telemetry.confirm": "Turn off and delete",
-  "everfall.telemetry.cancel": "Cancel",
-  "everfall.telemetry.error": "Check permissions for the config folder"
+  "everfall.telemetry.title": "Analytics",
+  "everfall.telemetry.open": "Open…",
+  "everfall.telemetry.info": "Shared Yo Telemetry settings for Yori3o mods. Basic analytics is on by default."
 }
