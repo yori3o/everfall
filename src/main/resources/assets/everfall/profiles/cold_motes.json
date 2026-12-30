@@ -1,0 +1,30 @@
+{
+  "id": "cold_motes",
+  "sway": false,
+  "initialFill": true,
+  "textures": [
+    {
+      "id": "everfall:textures/particle/cold/mote.png",
+      "weight": 5,
+      "scale": 1
+    },
+    {
+      "id": "everfall:textures/particle/cold/mote.png",
+      "weight": 3,
+      "scale": 1.5
+    },
+    {
+      "id": "everfall:textures/particle/cold/glint.png",
+      "weight": 1,
+      "scale": 1.5
+    }
+  ],
+  "defaults": {
+    "maxParticles": 145,
+    "wind": 0,
+    "gravity": -35,
+    "backgroundParticles": true,
+    "interactionEnabled": false,
+    "linearMotion": true
+  }
+}

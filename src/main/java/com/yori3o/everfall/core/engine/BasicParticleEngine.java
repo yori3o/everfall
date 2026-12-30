@@ -216,7 +216,8 @@ public final class BasicParticleEngine implements ParticleEngine {
     }
 
     private void simulate(FrameInput input, float dt, int particleLimit, boolean applyCursorSweep) {
-        float wind = updateGust(input.config.wind, dt);
+        boolean linear = input.profile.defaults().linearMotion() && !input.config.canInteract();
+        float wind = linear ? input.config.wind : updateGust(input.config.wind, dt);
         boolean invertedGravity = input.config.gravity < 0.0f;
         float gravityDirection = invertedGravity ? -1.0f : 1.0f;
         float windReleaseChance = windReleaseChance(input.config.wind);
@@ -368,7 +369,10 @@ public final class BasicParticleEngine implements ParticleEngine {
 
             float previousY = y[i];
 
-            if (grounded[i]) {
+            if (linear) {
+                velocityX[i] = 0.0f;
+                velocityY[i] = input.config.gravity;
+            } else if (grounded[i]) {
                 float friction = (float) Math.exp(-GROUNDED_WIND_RESPONSE * dt);
                 float windDrift = clamp(wind * GROUNDED_WIND_SPEED, -2.0f, 2.0f);
                 velocityX[i] = velocityX[i] * friction + windDrift * (1.0f - friction);

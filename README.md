@@ -19,6 +19,7 @@ Interactive background particles for Minecraft menus: falling leaves, snowflakes
 ## ⭐ Features:
 
 - Four seasonal themes with an auto-selection feature;
+- Frost motes that rise behind menu controls, available through manual selection and the [temporary profile API](docs/RESOURCE_PROFILES.md).
 - Interaction with the mouse cursor, collisions with widgets, and positional audio;
 - Configurable settings for particle count, wind strength, gravity, sound, and other features;
 - Support for custom profiles via resource packs.

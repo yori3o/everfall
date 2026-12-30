@@ -148,7 +148,11 @@ public record ParticleProfile(
     }
 
     public record Defaults(int maxParticles, float wind, float gravity,
-            Boolean backgroundParticles, Boolean interactionEnabled) {
+            Boolean backgroundParticles, Boolean interactionEnabled, boolean linearMotion) {
+        public Defaults(int maxParticles, float wind, float gravity, Boolean backgroundParticles, Boolean interactionEnabled) {
+            this(maxParticles, wind, gravity, backgroundParticles, interactionEnabled, false);
+        }
+
         public Defaults(int maxParticles, float wind, float gravity) {
             this(maxParticles, wind, gravity, null, null);
         }

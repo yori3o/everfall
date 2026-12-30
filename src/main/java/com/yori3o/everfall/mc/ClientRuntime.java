@@ -69,7 +69,7 @@ public final class ClientRuntime {
         if (!initialized || !particleSceneActive) return -1;
 
         var client = Minecraft.getInstance();
-        var config = ModConfigBootstrap.config();
+        var config = ProfileOverrides.config();
         Screen current = ActiveScreen.current();
 
         if (current == null || current != previousScreen || !config.enabled
@@ -116,7 +116,7 @@ public final class ClientRuntime {
         int windowWidth = window.getWidth();
         int windowHeight = window.getHeight();
         boolean fullscreen = WindowMode.isFullscreen();
-        PixelMode pixelMode = ModConfigBootstrap.config().pixelMode;
+        PixelMode pixelMode = ProfileOverrides.config().pixelMode;
         boolean pixelModeChanged = previousPixelMode != pixelMode;
         boolean dimensionsChanged = previousScreenWidth >= 0 && (screen.width != previousScreenWidth
                 || screen.height != previousScreenHeight || windowWidth != previousWindowWidth
@@ -148,19 +148,19 @@ public final class ClientRuntime {
     }
 
     public static void captureLogo(int screenWidth, int top, float alpha, Object graphics) {
-        if (initialized && ModConfigBootstrap.config().canInteract()) {
+        if (initialized && ProfileOverrides.config().canInteract()) {
             INPUT_COLLECTOR.captureLogo(screenWidth, top, alpha, graphics);
         }
     }
 
     public static void captureWidget(AbstractWidget widget, Object graphics) {
-        if (initialized && ModConfigBootstrap.config().canInteract()) {
+        if (initialized && ProfileOverrides.config().canInteract()) {
             INPUT_COLLECTOR.captureWidget(widget, graphics);
         }
     }
 
     public static void render(Screen screen, Object graphics, int mouseX, int mouseY) {
-        if (initialized && ModConfigBootstrap.config().backgroundParticles) {
+        if (initialized && ProfileOverrides.config().backgroundParticles) {
             INPUT_COLLECTOR.finishFrame();
         } else {
             renderParticles(screen, graphics, mouseX, mouseY);
@@ -170,7 +170,7 @@ public final class ClientRuntime {
     }
 
     public static void renderBackground(Screen screen, Object graphics) {
-        if (!initialized || !ModConfigBootstrap.config().backgroundParticles || backgroundRendered) return;
+        if (!initialized || !ProfileOverrides.config().backgroundParticles || backgroundRendered) return;
 
         backgroundRendered = true;
         GuiDraw.backgroundLayerBoundary(graphics);
@@ -191,8 +191,8 @@ public final class ClientRuntime {
         float deltaSeconds = Math.min((now - previousFrameNanos) / 1_000_000_000.0f, 0.1f);
         previousFrameNanos = now;
         FrameInput input = INPUT_COLLECTOR.collect(screen, mouseX, mouseY, deltaSeconds, mouseDown,
-                ModConfigBootstrap.config());
-        input.profile = ModConfigBootstrap.profile();
+                ProfileOverrides.config());
+        input.profile = ProfileOverrides.profile();
         input.screenChanged = screenChanged;
         screenChanged = false;
         INPUT_COLLECTOR.finishFrame();

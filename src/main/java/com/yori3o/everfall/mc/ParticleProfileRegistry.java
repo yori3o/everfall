@@ -121,7 +121,7 @@ public final class ParticleProfileRegistry {
 
         ParticleProfile.Defaults defaults = new ParticleProfile.Defaults(data.defaults.maxParticles,
                 data.defaults.wind, data.defaults.gravity,
-                data.defaults.backgroundParticles, data.defaults.interactionEnabled);
+                data.defaults.backgroundParticles, data.defaults.interactionEnabled, data.defaults.linearMotion);
         return new ParticleProfile(data.id, List.copyOf(textures),
                 copySounds(data.sweepSounds), copySounds(data.captureSounds), defaults, data.flipWithWind,
                 copySounds(data.shortSweepSounds), data.sway, data.initialFill, data.offsetSpawnWithWind);
@@ -299,5 +299,6 @@ public final class ParticleProfileRegistry {
         private float gravity;
         private Boolean backgroundParticles;
         private Boolean interactionEnabled;
+        private boolean linearMotion;
     }
 }

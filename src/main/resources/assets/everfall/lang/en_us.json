@@ -37,6 +37,7 @@
   "yacl3.config.enum.ParticleProfileId.winter": "Winter",
   "yacl3.config.enum.ParticleProfileId.spring": "Spring",
   "yacl3.config.enum.ParticleProfileId.summer": "Summer",
+  "yacl3.config.enum.ParticleProfileId.cold_motes": "Frost motes",
   "yacl3.config.enum.ParticleProfileId.fire": "Fire",
 
   "yacl3.config.enum.PixelMode.display": "Display pixels",

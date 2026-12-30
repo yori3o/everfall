@@ -37,6 +37,7 @@
   "yacl3.config.enum.ParticleProfileId.winter": "Зима",
   "yacl3.config.enum.ParticleProfileId.spring": "Весна",
   "yacl3.config.enum.ParticleProfileId.summer": "Лето",
+  "yacl3.config.enum.ParticleProfileId.cold_motes": "Ледяная пыль",
   "yacl3.config.enum.ParticleProfileId.fire": "Огонь",
 
   "yacl3.config.enum.PixelMode.display": "Системные пиксели",
